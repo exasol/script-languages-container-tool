@@ -69,7 +69,7 @@ prerequisites:
 
   - Linux
 
-    - Python3 >= 3.10
+    - Python3 >= 3.11.5
 
   - `Docker <https://docs.docker.com/>`__ >= 17.05
 
