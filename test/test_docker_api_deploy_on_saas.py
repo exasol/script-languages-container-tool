@@ -1,5 +1,4 @@
 import tarfile
-import test.utils as exaslct_utils
 from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -8,6 +7,7 @@ import exasol.bucketfs as bfs
 import pytest
 from exasol.bucketfs._path import BucketPath, StorageBackend
 
+import test.utils as exaslct_utils
 from exasol.slc import api
 from exasol.slc.models.compression_strategy import CompressionStrategy
 from exasol.slc.models.deploy_result import DeployResult

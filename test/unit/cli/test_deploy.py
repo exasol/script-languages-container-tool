@@ -1,5 +1,4 @@
 import tempfile
-from test.unit.cli import CliRunner
 from unittest.mock import patch
 
 import pytest
@@ -13,6 +12,7 @@ from exasol.slc.models.language_definition_components import (
 )
 from exasol.slc.models.language_definitions_builder import LanguageDefinitionsBuilder
 from exasol.slc.tool.commands.deploy import deploy
+from test.unit.cli import CliRunner
 
 
 @pytest.fixture
