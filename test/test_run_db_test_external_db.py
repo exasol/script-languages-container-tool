@@ -19,6 +19,7 @@ class DockerRunDBTestExternalDBTest(unittest.TestCase):
         self.docker_environment = (
             self.itde_test_environment.spawn_docker_test_environment(
                 self.docker_environment_name,
+                # see https://github.com/exasol/integration-test-docker-environment/issues/704
                 additional_parameter={"port_bind_address": "0.0.0.0"},
             )
         )

@@ -2,7 +2,11 @@
 
 ## Summary
 
-This release switches to [Trusted Publishing](https://docs.pypi.org/trusted-publishers/).
+This release updates the ITDE to version 6.6.1 which by default forwards ports only inside ITDE's Docker network.
+
+CLI command `exaslct run-db-test` and the underlying API have therefore been enhanced to support a new parameter `port-bind-address` and the affected test cases have been updated.
+
+The release also switches to [Trusted Publishing](https://docs.pypi.org/trusted-publishers/).
 
 ## Security Issues
 
