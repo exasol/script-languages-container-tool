@@ -29,7 +29,8 @@ class ApiDockerRunDbTestNoCompression(unittest.TestCase):
         self.test_environment.clean_all_images()
         docker_environment_name = self.test_environment.name
         self.docker_environment = self.test_environment.spawn_docker_test_environment(
-            docker_environment_name
+            docker_environment_name,
+            additional_parameter={"port_bind_address": "0.0.0.0"},
         )
 
     def tearDown(self):

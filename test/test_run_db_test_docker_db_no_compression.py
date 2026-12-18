@@ -19,7 +19,8 @@ class DockerRunDBTestDockerDBTestNoCompression(unittest.TestCase):
         self.docker_environment_name = self.__class__.__name__
         self.docker_environment = (
             self.itde_test_environment.spawn_docker_test_environment(
-                self.docker_environment_name
+                self.docker_environment_name,
+                additional_parameter={"port_bind_address": "0.0.0.0"},
             )
         )
 
