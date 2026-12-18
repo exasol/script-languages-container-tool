@@ -106,6 +106,7 @@ def run_db_test(
     compression_strategy: CompressionStrategy = defaultCompressionStrategy(),
     accelerator: Accelerator = defaultAccelerator(),
     external_exasol_bucketfs_https_port: int = Ports.external.bucketfs_https,
+    port_bind_address: str | None = None,
 ) -> AllTestsResult:
     """
     This command runs the integration tests in local docker-db.
@@ -214,8 +215,7 @@ def run_db_test(
             docker_runtime=docker_runtime,
             docker_environment_variables=docker_environment_variable,
             accelerator=itde_accelerator,
-            # see https://github.com/exasol/integration-test-docker-environment/issues/704
-            port_bind_address="0.0.0.0",
+            port_bind_address=port_bind_address,
         )
 
     return run_task(

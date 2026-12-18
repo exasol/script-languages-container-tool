@@ -36,6 +36,8 @@ class ApiDockerRunDbTestNoPasswordLeakage(unittest.TestCase):
             source_docker_username=docker_user,
             source_docker_password=docker_password,
             test_file=("empty_test.py",),
+            # see https://github.com/exasol/integration-test-docker-environment/issues/704
+            port_bind_address="0.0.0.0",
         )
         for folder, dirs, files in os.walk(self.test_environment.output_dir):
             for file in files:
