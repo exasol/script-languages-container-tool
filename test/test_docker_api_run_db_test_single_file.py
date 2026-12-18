@@ -26,6 +26,8 @@ class ApiDockerRunDbTestSingleFile(unittest.TestCase):
             test_container_folder=str(exaslct_utils.get_full_test_container_folder()),
             output_directory=self.test_environment.output_dir,
             test_file=("empty_test.py",),
+            # see https://github.com/exasol/integration-test-docker-environment/issues/704
+            port_bind_address="0.0.0.0",
         )
         flavor_keys = list(result.test_results_per_flavor.keys())
         self.assertEqual(len(flavor_keys), 1)

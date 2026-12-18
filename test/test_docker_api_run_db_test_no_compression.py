@@ -29,7 +29,8 @@ class ApiDockerRunDbTestNoCompression(unittest.TestCase):
         self.test_environment.clean_all_images()
         docker_environment_name = self.test_environment.name
         self.docker_environment = self.test_environment.spawn_docker_test_environment(
-            docker_environment_name
+            docker_environment_name,
+            additional_parameter={"port_bind_address": "0.0.0.0"},
         )
 
     def tearDown(self):
@@ -50,6 +51,8 @@ class ApiDockerRunDbTestNoCompression(unittest.TestCase):
             external_exasol_bucketfs_write_password=self.docker_environment.bucketfs_password,
             external_exasol_ssh_port=self.docker_environment.ports.ssh,
             environment_type=EnvironmentType.external_db.name,
+            # see https://github.com/exasol/integration-test-docker-environment/issues/704
+            port_bind_address="0.0.0.0",
         )
 
     def validate_file_on_bucket_fs(self, expected_file: str):

@@ -30,6 +30,8 @@ class ApiDockerRunDbTestWithGPU(unittest.TestCase):
             output_directory=self.test_environment.output_dir,
             accelerator=accelerator,
             test_file=(test_file,),
+            # see https://github.com/exasol/integration-test-docker-environment/issues/704
+            port_bind_address="0.0.0.0",
         )
         assert result.tests_are_ok
 

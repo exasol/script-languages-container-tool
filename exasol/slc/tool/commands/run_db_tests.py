@@ -170,6 +170,15 @@ from exasol.slc.tool.options.test_environment_options import docker_db_options
     default=Ports.external.bucketfs_https,
     help="""Bucketfs port of external Exasol DB.""",
 )
+@click.option(
+    "--port-bind-address",
+    type=str,
+    default=None,
+    help=(
+        "Docker address to bind all forwarded ports to. Defaults to loopback; "
+        "it is not an ITDE client destination."
+    ),
+)
 def run_db_test(
     flavor_path: tuple[str, ...],
     release_goal: tuple[str, ...],
@@ -232,6 +241,7 @@ def run_db_test(
     compression_strategy: str,
     accelerator: str,
     external_exasol_bucketfs_https_port: int,
+    port_bind_address: str | None,
 ):
     """
     This command runs the integration tests in local docker-db.
@@ -304,6 +314,7 @@ def run_db_test(
                 docker_environment_variable=docker_environment_variable,
                 accelerator=Accelerator[accelerator.upper()],
                 external_exasol_bucketfs_https_port=external_exasol_bucketfs_https_port,
+                port_bind_address=port_bind_address,
             )
             if result.command_line_output_path.exists():
                 with result.command_line_output_path.open("r") as f:

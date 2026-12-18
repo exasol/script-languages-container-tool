@@ -71,6 +71,8 @@ class ApiDockerRunDbTestUseExistingContainer(unittest.TestCase):
             use_existing_container=container_file,
             test_container_folder=str(exaslct_utils.get_full_test_container_folder()),
             output_directory=self.test_environment.output_dir,
+            # see https://github.com/exasol/integration-test-docker-environment/issues/704
+            port_bind_address="0.0.0.0",
         )
 
     def test_run_db_test_use_existing_container(self):
