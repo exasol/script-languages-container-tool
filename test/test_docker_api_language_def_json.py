@@ -168,7 +168,7 @@ class ApiDockerBuildLangDefJsonTest(unittest.TestCase):
                 target_docker_repository_name=self.test_environment.docker_repository_name,
             )
 
-    def test_docker_build_without_deprecation_info(self):
+    def test_docker_build_without_deprecation_info(self) -> None:
         flavor_path = exaslct_utils.get_test_flavor()
         with TemporaryDirectory() as d:
             temp_flavor_path = Path(d) / "test_flavor"

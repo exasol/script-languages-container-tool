@@ -1,9 +1,12 @@
 import pathlib
-from collections.abc import Generator
+from collections.abc import (
+    Generator,
+    Mapping,
+)
+from datetime import timedelta
 from typing import Any
 
 import luigi
-from docker.models.containers import ExecResult
 from exasol_integration_test_docker_environment.abstract_method_exception import (
     AbstractMethodException,
 )
@@ -62,7 +65,7 @@ from exasol.slc.models.run_db_test_result import RunDBTestsInTestConfigResult
 
 class DummyExecutor(DbOsExecutor):
 
-    def exec(self, cmd: str) -> ExecResult:
+    def exec(self, cmd: str, environment: Mapping[str, str] | None = None) -> Any:
         raise RuntimeError("Not supposed to be called.")
 
     def prepare(self) -> None:
@@ -151,7 +154,7 @@ class TestRunnerDBTestBaseTask(
 
         if self.db_os_access == DbOsAccess.SSH:
             return SshExecFactory.from_database_info(database_info)
-        client_factory = DockerClientFactory(timeout=100000)
+        client_factory = DockerClientFactory(timeout=timedelta(seconds=100000))
         if database_info.container_info is not None:
             return DockerExecFactory(
                 database_info.container_info.container_name, client_factory
