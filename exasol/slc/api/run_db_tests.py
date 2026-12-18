@@ -214,6 +214,8 @@ def run_db_test(
             docker_runtime=docker_runtime,
             docker_environment_variables=docker_environment_variable,
             accelerator=itde_accelerator,
+            # see https://github.com/exasol/integration-test-docker-environment/issues/704
+            port_bind_address="0.0.0.0",
         )
 
     return run_task(
